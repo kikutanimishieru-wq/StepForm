@@ -5,13 +5,18 @@ import {zodResolver} from "@hookform/resolvers/zod"
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Stepper } from "@/components/Stepper/Stepper";
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
 import { RegisterAction } from "./RegisterAction";
 
 import { RegisterStep } from "@/components/Stepper/RegisterStep";
 import { RegisterHeadStep } from "@/components/Header/RegisterHeadStep";
 import { registartionSchema } from "@/lib/schema/register.schema";
 import { defaults } from "@/components/constant/registration";
+import { fields } from "@/components/constant/constant";
+import { saveDraft, localDraft} from "@/lib/local-storage";
+
+
+
 export const RegisterForm = () => {
 
   const form = useForm<RegisterValues>({
@@ -36,14 +41,30 @@ export const RegisterForm = () => {
     setStep(previousStep)
   }
 
-  const handleSubmit = (event:React.SubmitEvent<HTMLFormElement>) => {
+
+  useEffect(()=> {
+    const savedValues= localDraft();
+    if(savedValues) {
+      form.reset({...defaults, ...savedValues.values})
+      setStep(savedValues.nextstep);
+    
+    }
+  }, [])
+
+
+
+  const handleSubmit = async(event:React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-
+    if (step===3) return
     if(step===2) return form.handleSubmit(submit)(event)
-    
+      
+    // const valid= await form.trigger(fields[step], {shouldFocus:true})
+    // if (!valid) return
+
     const nextStep= step=== 0? 1: 2
     
+    saveDraft(nextStep, form.getValues())
     
     setStep(nextStep)
     

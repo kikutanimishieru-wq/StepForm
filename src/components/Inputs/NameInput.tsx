@@ -13,8 +13,11 @@ export const NameInput = ({ control, name }: RegisterationFieldProps) => {
       <FieldLabel htmlFor="username" className='mt-5'> {isFirstname ? "Fist name" : "Last name "}</FieldLabel>
       
 
-      <Input id={field.name} {...field}
-        placeholder={isFirstname? "e.g. Alex" : "e.g. Morgan" } />
+      <Input 
+      id={field.name} 
+      {...field}
+      value= {field.value ?? ""}
+      placeholder={isFirstname? "e.g. Alex" : "e.g. Morgan" } />
 
       <FieldError>{fieldState.error?.message }</FieldError>
 

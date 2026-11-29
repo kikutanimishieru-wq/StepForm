@@ -26,7 +26,7 @@ export const DateOfBirthInput = ({ control, name }: RegisterationFieldProps) => 
       
 
       <Popover>
-        <PopoverTrigger>
+        <PopoverTrigger asChild>
           <Button
             type="button"
           
