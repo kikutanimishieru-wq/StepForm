@@ -4,12 +4,20 @@ const STORAGEKEY = "draft";
 
 export const localDraft = () => {
   const values = localStorage.getItem(STORAGEKEY);
+  if (values === null) return null;
 
-  if (!values) return null;
+  try {
+    const result = draftSchema.safeParse(JSON.parse(values));
 
-  const parse = draftSchema.parse(JSON.parse(values));
+    if (result.success) {
+      return result.data;
+    }
+  } catch {
+   
+  }
 
-  return parse;
+  deleteDraft();
+  return null;
 };
 
 export const saveDraft = (step: number, values: RegisterValues) => {

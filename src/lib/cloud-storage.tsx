@@ -12,7 +12,7 @@ export const uploadImage = async (file: File) => {
     return result.pathname
 }
 
-export const saveValue = async (values: RegistrationPayload) => {
+export const savedValue = async (values: RegistrationPayload) => {
     
 
     const NewData = {

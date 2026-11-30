@@ -3,9 +3,9 @@ import { email } from "zod";
 
 export const defaults= {
     confirmPassword: "",
-    dateOfPassword: "",
+    dateOfBirth: "",
     email: "",
-    fistName: "",
+    firstName: "",
     lastName: "",
     password: "",
     phoneNumber: "",

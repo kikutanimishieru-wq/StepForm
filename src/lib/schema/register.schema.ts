@@ -37,7 +37,7 @@ export const registartionSchema = fieldValues.refine(verifyPassword, { message: 
 export type RegistrationPayload = {
     email: string;
     lastName: string;
-    FistName: string;
+    FirstName: string;
     phoneNumber: string;
     dateOfBirth: string;
     profileImage: string;
