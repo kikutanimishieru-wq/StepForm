@@ -24,6 +24,7 @@ export const ImageUpload = ({triggerFile}: ImageUploadProps) => {
     <div className="" onClick={triggerFile}>
         <Button
           type="button"
+          className="border-[#d8c1f459] bg-[#110c1861] w-374px h-119px border border-dashed px-4 py-6 text-center"
         
         
         >
