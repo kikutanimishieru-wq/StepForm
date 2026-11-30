@@ -8,6 +8,7 @@ export const PhoneNumbeInput = ({ control, name }: RegisterationFieldProps) => {
    <Field>
       <FieldLabel htmlFor="username">Phone number</FieldLabel>
       <Input id="username"
+        {...field}
         placeholder={
            "99112233"
         }

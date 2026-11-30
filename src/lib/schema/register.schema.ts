@@ -11,8 +11,8 @@ const name = z
 
 
 const fieldValues = z.object({
-    firstname: name,
-    lastname: name,
+    firstName: name,
+    lastName: name,
     email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address")),
     
     password: z
@@ -24,8 +24,8 @@ const fieldValues = z.object({
         .regex(/[^A-Za-z0-9\s]/, "Add a special character."),
     confirmPassword:z.string().min(2, "Enter your paswword"),
     phoneNumber: z.string().regex(/^\d{8}$/, "Enter exactly 8 digits."),
-    profileImage: z.file().max(1024 * 1024 * 5, "File must be 5MB or smaller"),
-    DateOfBirth: z.iso.date("Choose a valid date")
+    profileImage: z.file().max(1024 * 1024*5, "File must be 5MB or smaller"),
+    dateOfBirth: z.iso.date("Choose a valid date")
     
 });
 
@@ -37,7 +37,7 @@ export const registartionSchema = fieldValues.refine(verifyPassword, { message: 
 export type RegistrationPayload = {
     email: string;
     lastName: string;
-    FirstName: string;
+    firstName: string;
     phoneNumber: string;
     dateOfBirth: string;
     profileImage: string;

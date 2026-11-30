@@ -26,22 +26,17 @@ export const RegisterForm = () => {
   const [step, setStep] = useState<FormStep | 3>(0);
 
   const submit = async (values: RegisterValues) => {
-    const uploadImage = values.profileImage;
+    const uploadImage1 = values.profileImage;
 
-    const ImagePathname = await uploadImage(uploadImage);
+    const ImagePathname = await uploadImage(uploadImage1);
 
-    const { email, FirstName, lastName, phoneNumber, dateOfBirth, profileImage } = values;
-
-
-      if (uploadImage.current?.file !== profileImage) {
-        uploadImage.current = {
-          file: profileImage,
-          pathname: await uploadImage(profileImage),
-        };
-      }
+    const { email, firstName, lastName, phoneNumber, dateOfBirth, profileImage } = values;
 
 
-      await savedValue({ email, FirstName, lastName, phoneNumber, dateOfBirth, profileImage: ImagePathname });
+   
+
+
+      await savedValue({ email, firstName, lastName, phoneNumber, dateOfBirth, profileImage: ImagePathname });
 
       deleteDraft();
       form.reset(defaults);
@@ -69,8 +64,17 @@ export const RegisterForm = () => {
       event.preventDefault();
 
       if (step === 3) return;
-      if (step === 2) return form.handleSubmit(submit)(event);
-
+      if (step === 2) {
+      return form.handleSubmit(submit, (errors) => {
+        console.table({
+          password: errors.password?.message,
+          confirmPassword: errors.confirmPassword?.message,
+          phoneNumber: errors.phoneNumber?.message,
+          profileImage: errors.profileImage?.message,
+          dateOfBirth: errors.dateOfBirth?.message,
+        });
+      })(event);
+    }
       const valid = await form.trigger(fields[step], { shouldFocus: true })
       if (!valid) return
 
@@ -93,7 +97,7 @@ export const RegisterForm = () => {
               <p id="email-hint" className="mt-2 text-xs text-[#c3b7d4]">
                 A little connection starts with the right address.
               </p>
-              <RegisterAction step={step} onBack={handleBack} loading={form.formState.isSubmitting} />
+              <RegisterAction step={step} onBack={handleBack} loading={form.formState.isSubmitting} onStartover={()=>setStep(0)} />
             </div>
           </form>
         </CardContent>

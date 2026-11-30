@@ -7,8 +7,8 @@ import { RegistrationPayload } from "./schema/register.schema";
 
 export const uploadImage = async (file: File) => {
     
-    const fileName = randomUUID;
-    const result = await put(`upload-images/ ${fileName}`, file, { access: "private", contentType: file.type })  
+    const fileName = randomUUID();
+    const result = await put(`upload-images/${fileName}`, file, { access: "private", contentType: file.type })  
     return result.pathname
 }
 
@@ -16,11 +16,11 @@ export const savedValue = async (values: RegistrationPayload) => {
     
 
     const NewData = {
-        id: randomUUID,
+        id: randomUUID(),
         ...values,
         createDate: new Date ().toISOString() 
     }
 
-await put(`users/ ${NewData.id}`, JSON.stringify(NewData), { access: "private", contentType: "application/json" })  
+await put(`users/${NewData.id}`, JSON.stringify(NewData), { access: "private", contentType: "application/json" })  
   
 }

@@ -24,6 +24,7 @@ export const DateOfBirthInput = ({ control, name }: RegisterationFieldProps) => 
 
 
     const handleSelect = (date: Date | undefined) => {
+      if(!date) return
       onChange(date ? format(date, "yyyy-MM-dd") : "");
       setOpen(false)
 

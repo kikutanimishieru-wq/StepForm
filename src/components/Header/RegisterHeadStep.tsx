@@ -2,6 +2,8 @@ import { RegisterHeadPersonal } from "./RegisterHeadPersonal";
 import { RegisterHeadProfile } from "./RegisterHeadProfile";
 import { RegisterHeadSecurity } from "./RegisterHeadSecurity";
 
+
+
 type FormStep = 0 | 1 | 2;
 
 type RegisterHeadProps = {
