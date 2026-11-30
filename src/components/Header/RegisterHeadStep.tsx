@@ -10,11 +10,7 @@ type RegisterHeadProps = {
 
 const headComponents = [RegisterHeadPersonal, RegisterHeadSecurity, RegisterHeadProfile] as const;
 
-
-
 export const RegisterHeadStep = ({ step }: RegisterHeadProps) => {
-
-  
   if (step === 3) return;
 
   const HeadComponent = headComponents[step];

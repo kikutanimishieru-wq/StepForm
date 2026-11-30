@@ -1,5 +1,5 @@
 import { profile } from "console";
-import { email, z } from "zod";
+import { email, string, z } from "zod";
 
 
 const name = z
@@ -31,4 +31,15 @@ const fieldValues = z.object({
 
 const verifyPassword= (values: z.infer<typeof fieldValues>)=> values.password === values.confirmPassword
 
-export const registartionSchema = fieldValues.refine(verifyPassword, { message: "Password do not match", path: ["confirmPassword"], when:()=>true})
+export const registartionSchema = fieldValues.refine(verifyPassword, { message: "Password do not match", path: ["confirmPassword"], when: () => true })
+
+
+export type RegistrationPayload = {
+    email: string;
+    lastName: string;
+    FistName: string;
+    phoneNumber: string;
+    dateOfBirth: string;
+    profileImage: string;
+
+}

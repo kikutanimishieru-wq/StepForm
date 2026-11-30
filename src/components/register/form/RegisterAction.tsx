@@ -1,10 +1,16 @@
 import { Button } from "@/components/ui/button";
 type RegisterActionProps = {
     step: FormStep | 3
-    onBack: () => void;
+  onBack: () => void;
+    loading: boolean
 }
 
-export const RegisterAction = ({step, onBack}: RegisterActionProps ) => {
+export const RegisterAction = ({step, onBack, loading}: RegisterActionProps ) => {
+  let label = step === 2 ? "Create my profile" : "Continue"
+  
+  const LoadingSection = loading ? "Loading" : label;
+  
+  
   return (
      <div className="flex gap-3">
       {step > 0 && (

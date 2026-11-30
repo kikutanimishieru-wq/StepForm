@@ -15,8 +15,10 @@ export const Stepper = ({ step }: StepperProps) => {
         <StepLine filled={step > 2} />
       </div>
 
-      <div className="absolute inset-x-0 flex justify-between">
-        {STEPS.map(({ icon, label }, index) => (
+      <div className="absolute inset-x-0 flex justify-between ">
+        
+        
+      {STEPS.map(({ icon, label }, index) => (
           <StepIndicator
             key={index}
             Icon={icon}
