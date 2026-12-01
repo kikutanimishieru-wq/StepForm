@@ -16,7 +16,7 @@ export const StepIndicator = ({Icon, label, number, step}: StepIndicatorProps) =
           <span 
           className={cn
           ("size-8 rounded-full flex justify-center items-center pos", 
-          step>number ?" bg-[#c5a6ff]":"bg-black")}>
+          step>number ?" bg-[#c5a6ff]":"bg-[#16121D]")}>
             {step >= number  ?
             <Check className="w-4 h-4"/> : number}
           </span>

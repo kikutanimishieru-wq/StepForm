@@ -29,14 +29,14 @@ export const ProfileImageInput = ({ control, name }: RegisterationFieldProps) =>
   }
   
    return (
-    <Field>
+    <Field className={fieldState.invalid?"text-[#FF92A7] gap-2":"gap-2"}>
       <FieldLabel htmlFor="username">Profile photo</FieldLabel>
       <Input ref={inputRef} type="file" onChange={handleChange} hidden/>
       
       {value ? <ImageUploadPreview file= {value} triggerFile={triggerFile} removeFile={removeFile}/> : <ImageUpload triggerFile={triggerFile}/>}
       
       
-      <FieldError>Choose another username.</FieldError>
+       <FieldError>{fieldState.error?.message }</FieldError>
     </Field>
   )
 }

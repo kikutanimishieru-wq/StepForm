@@ -24,7 +24,9 @@ const fieldValues = z.object({
         .regex(/[^A-Za-z0-9\s]/, "Add a special character."),
     confirmPassword:z.string().min(2, "Enter your paswword"),
     phoneNumber: z.string().regex(/^\d{8}$/, "Enter exactly 8 digits."),
-    profileImage: z.file().max(1024 * 1024*5, "File must be 5MB or smaller"),
+    profileImage: z
+        .file("Please choose a profile photo.")
+        .max(1024 * 1024 * 5, "Please choose a photo that is 1 MB or smaller."),
     dateOfBirth: z.iso.date("Choose a valid date")
     
 });

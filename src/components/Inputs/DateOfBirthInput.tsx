@@ -10,6 +10,15 @@ import { Button } from "../ui/button";
 import { log } from "console";
 import { useState } from "react";
 
+
+const MIN_AGE = 13;
+const latestBirthDate = () => {
+  return subYears(startOfToday(), MIN_AGE)
+  
+}
+
+
+
 export const DateOfBirthInput = ({ control, name }: RegisterationFieldProps) => {
   const {
     field: { onChange, value },
@@ -29,9 +38,13 @@ export const DateOfBirthInput = ({ control, name }: RegisterationFieldProps) => 
       setOpen(false)
 
     };
+  
+  const IsDataDisabled = (date: Date) => {
+    return date > latestBirthDate()  || date< new Date(1900,0)
+  }
 
     return (
-      <Field className="">
+      <Field className={fieldState.invalid?"text-[#FF92A7] gap-2":"gap-2"}>
         <FieldLabel htmlFor="username">Date of birth</FieldLabel>
 
         <Popover open={open} onOpenChange={handleOpenChange}>
@@ -45,11 +58,19 @@ export const DateOfBirthInput = ({ control, name }: RegisterationFieldProps) => 
           </PopoverTrigger>
 
           <PopoverContent className=" w-auto bg-[#21152e] p-0  text-[#f6f2ff]" align="start">
-            <Calendar mode="single" onSelect={handleSelect} />
+            <Calendar
+              mode="single"
+              onSelect={handleSelect}
+              endMonth={latestBirthDate()}
+              startMonth={new Date(1900, 0)}
+              disabled= {IsDataDisabled}
+
+            
+            />
           </PopoverContent>
         </Popover>
 
-         <FieldError id={`${name}-error`}>{fieldState.error?.message}</FieldError>
+         <FieldError >{fieldState.error?.message}</FieldError>
       </Field>
     );
   };

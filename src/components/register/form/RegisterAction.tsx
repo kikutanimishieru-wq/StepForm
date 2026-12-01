@@ -9,7 +9,7 @@ type RegisterActionProps = {
 export const RegisterAction = ({step, onBack, loading, onStartover}: RegisterActionProps ) => {
   let label = step === 2 ? "Create my profile" : "Continue"
   
-  const LoadingSection = loading ? "Loading" : label;
+  const LoadingSection = loading ? "...Loading" : label;
   
   if (step === 3) {
     return (

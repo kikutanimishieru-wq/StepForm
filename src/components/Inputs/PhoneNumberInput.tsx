@@ -5,7 +5,7 @@ import { PhoneCallIcon } from "lucide-react";
 export const PhoneNumbeInput = ({ control, name }: RegisterationFieldProps) => {
     const { field, fieldState } = useController({ control, name })  
   return (
-   <Field>
+   <Field className={fieldState.invalid?"text-[#FF92A7] gap-2":"gap-2"}>
       <FieldLabel htmlFor="username">Phone number</FieldLabel>
       <div className="relative">
            <PhoneCallIcon className="absolute left-3.5 top-2 size-4 "/>

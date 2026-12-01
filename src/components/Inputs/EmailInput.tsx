@@ -6,7 +6,7 @@ export const EmailInput = ({ control, name }: RegisterationFieldProps) => {
   const {field, fieldState} =useController({control, name})
   
   return (
-   <Field>
+   <Field className={fieldState.invalid?"text-[#FF92A7] gap-2":"gap-2"}>
       <FieldLabel htmlFor="{name}">Email Address</FieldLabel>
       <Input
         id="username"
